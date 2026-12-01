@@ -1,0 +1,22 @@
+:root{--bg:#f6f1e4;--card:#fff;--ink:#2b2f1f;--olive:#5b6b2f;--terra:#b9573a;--line:#e4dcc6;--r:18px}
+[data-theme=dark]{--bg:#1c1f15;--card:#272b1d;--ink:#efe9d6;--line:#3a3f2b;--olive:#9bb060}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:8px}
+h1{font:700 1.5rem Georgia,"Iowan Old Style",serif;color:var(--olive);margin:0}h2{font:600 1.7rem Georgia,serif;margin:.2em 0 .6em}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--olive);background:transparent;border-radius:999px;padding:8px 16px;transition:.2s}
+button:hover{background:var(--olive);color:#fff}.next{background:var(--terra);border-color:var(--terra);color:#fff;margin:16px 8px 0 0}.back{margin:16px 8px 0 0}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+main,#prog{max-width:960px;margin:auto;padding:0 20px}#prog{display:flex;gap:6px;margin-bottom:14px}#prog i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:.4s}#prog i.on{background:var(--terra)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.9rem}.chip.sel{background:var(--olive);color:#fff;border-color:var(--olive)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#out{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left}.mc{text-align:center;font-size:1rem;padding:22px 8px}.mc b{display:block;font-size:2rem}.mc.on{outline:3px solid var(--terra)}
+.seg{margin:16px 0}.seg button.on{background:var(--olive);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);margin:14px 0}fieldset label{margin-right:14px;display:inline-block}fieldset input{width:auto}
+.note{font-size:.85rem;opacity:.8}.rec h3{font:600 1.3rem Georgia,serif;margin:.2em 0}.rec .e{font-size:2.6rem}.rec ul{padding-left:18px;margin:6px 0}.tag{font-size:.75rem;background:var(--line);border-radius:8px;padding:2px 8px;margin-right:4px}
+.rec .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#modal,#authbox{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}[hidden]{display:none!important}
+.box,#af{background:var(--card);border-radius:var(--r);padding:24px;max-width:520px;width:100%;position:relative}#af input{margin:6px 0}#close{position:absolute;right:12px;top:12px}
+#cook .step{font-size:1.25rem;margin:18px 0}#timer{font:700 2.2rem Georgia;color:var(--terra)}
+@media print{header,nav,button,.row,#modal{display:none!important}body{background:#fff;color:#000}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}

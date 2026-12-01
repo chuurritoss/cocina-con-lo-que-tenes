@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cocina con lo que tenés</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>Cocina con lo que tenés</h1><div class="hb"><button id="theme" aria-label="Modo claro u oscuro">◐</button><button id="fav">Favoritas</button><button id="auth">Ingresar</button></div></header>
+<nav id="prog"></nav>
+<main>
+<section id="s1"><h2>¿Qué ingredientes tenés?</h2><input id="q" type="search" placeholder="Buscá: huevo, palta, aguacate, bananna…" autocomplete="off">
+<div id="results" class="chips"></div><h3>Tu despensa</h3><div id="pantry" class="chips"></div>
+<form id="custom"><input id="cname" placeholder="Agregar ingrediente propio" maxlength="40"><button>Agregar</button></form>
+<p class="note">Los ingredientes propios se guardan en tu despensa, pero las recetas solo usan los de la base. Nunca se agregan ingredientes que no marcaste, ni siquiera agua o sal.</p>
+<button class="next" data-go="2">Siguiente</button></section>
+<section id="s2" hidden><h2>¿Qué comida querés preparar?</h2><div id="meals" class="cards"></div>
+<div class="seg" id="sweet"><button data-v="indistinto" class="on">Indistinto</button><button data-v="dulce">Dulce</button><button data-v="salado">Salado</button></div>
+<button class="back" data-go="1">Volver</button><button class="next" data-go="3">Siguiente</button></section>
+<section id="s3" hidden><h2>Personalizá tu receta</h2><div class="grid">
+<label>Porciones<input id="portions" type="number" min="1" max="20"></label><label>Tiempo máximo (min)<input id="max_time" type="number" min="1"></label>
+<label>Calorías máx. por porción<input id="max_kcal" type="number" min="1"></label>
+<label>Dificultad máxima<select id="difficulty"><option value="">Cualquiera</option><option value="1">Fácil</option><option value="2">Media</option><option value="3">Difícil</option></select></label>
+<label>Ordenar por<select id="sort"><option value="used">Ingredientes aprovechados</option><option value="kcal">Calorías</option><option value="protein">Proteínas</option><option value="time">Tiempo</option><option value="difficulty">Dificultad</option></select></label></div>
+<fieldset><legend>Dieta</legend><label><input type="checkbox" name="diet" value="vegetariana">Vegetariana</label><label><input type="checkbox" name="diet" value="vegana">Vegana</label><label><input type="checkbox" name="diet" value="sin gluten">Sin gluten</label><label><input type="checkbox" name="diet" value="sin lactosa">Sin lactosa</label><label><input type="checkbox" name="diet" value="sin azúcar añadida">Sin azúcar añadida</label>
+<label><input type="checkbox" id="healthy">Saludable</label><label><input type="checkbox" id="high_protein">Alta en proteínas</label><label><input type="checkbox" id="low_carb">Baja en carbohidratos</label></fieldset>
+<fieldset><legend>Equipamiento (sin marcar = todo)</legend><label><input type="checkbox" name="eq" value="sartén">Sartén</label><label><input type="checkbox" name="eq" value="olla">Olla</label><label><input type="checkbox" name="eq" value="horno">Horno</label><label><input type="checkbox" name="eq" value="microondas">Microondas</label><label><input type="checkbox" name="eq" value="licuadora">Licuadora</label></fieldset>
+<label>Alergias o exclusiones: <span id="excl" class="chips"></span></label>
+<button class="back" data-go="2">Volver</button><button class="next" id="gen">Generar recetas</button></section>
+<section id="s4" hidden><h2>¡A cocinar!</h2><div id="msg" class="note"></div><div id="out" class="cards"></div>
+<button class="back" data-go="3">Ajustar filtros</button><button class="next" id="again">Generar otra receta</button></section>
+</main>
+<div id="modal" hidden><div class="box"><button id="close" aria-label="Cerrar">✕</button><div id="cook"></div></div></div>
+<div id="authbox" hidden><form id="af"><h3>Ingresar o registrarte</h3><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Contraseña (8+)" minlength="8" required>
+<p id="aerr" class="note"></p><button data-a="login">Ingresar</button><button data-a="register">Crear cuenta</button><button type="button" id="acancel">Seguir sin registrarme</button></form></div>
+<script src="/static/script.js"></script></body></html>
